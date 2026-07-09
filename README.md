@@ -18,18 +18,38 @@ http://127.0.0.1:8765/
 
 ## Cloudflare Pages 部署
 
-推荐设置：
+本项目通过 Cloudflare Pages 的 Git 集成部署（连接 GitHub 仓库后，推送即自动部署），无需 wrangler CLI，也无需构建步骤。
+
+仓库内所有页面和静态资源都已经准备好，目录结构如下：
+
+```text
+.
+├── index.html
+├── foundations.html
+├── setup.html
+├── architecture.html
+├── data-training.html
+├── inference-webui.html
+├── experiments.html
+├── references.html
+├── serve.py
+├── _headers
+├── .nojekyll
+├── .gitattributes
+└── assets/
+    ├── app.js
+    ├── styles.css
+    └── images/
+```
+
+在 Cloudflare Pages 控制台连接本仓库后，按以下设置即可：
 
 - Framework preset: `None`
 - Build command: 留空
-- Build output directory: `.`
-- Root directory: `/`
+- Build output directory: `/`
+- Root directory: 仓库根目录
 
-命令行部署也可以使用：
-
-```bash
-npx wrangler pages deploy . --project-name learn-minimindo
-```
+推送 `main` 分支后 Cloudflare 会自动拉取并部署。
 
 ## 内容来源
 
